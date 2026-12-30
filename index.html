@@ -657,7 +657,7 @@ section:after{mix-blend-mode:normal}
 .postcards button{width:29vw;height:32vw}.postcards button span{font-size:3vw}.flight .plane{width:14vw}
 }
 @keyframes glide{from{opacity:.25;transform:translate3d(var(--mx),var(--my),0)}to{opacity:1;transform:none}}
-#book section.enter{z-index:3;animation:glide .28s ease-out both}
+#book section.enter{z-index:3;animation:glide .40s ease-out both}
 </style><style>
 @media(max-aspect-ratio:1/1){
 #book .copy h2.long{font-size:min(6vw,3.35vh);line-height:1.25}
@@ -666,7 +666,22 @@ section:after{mix-blend-mode:normal}
 @media(min-aspect-ratio:1001/1000){
 #book .verbose .copy p{font-size:min(1.32vw,2.45vh);line-height:1.55}
 }
-</style><style>@media(pointer:coarse),(max-width:640px){#book .active .print{animation:appear .46s ease-out both;animation-delay:calc(.08s * var(--j))}@keyframes appear{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}}</style></head>
+</style><style>@media(pointer:coarse),(max-width:640px){#book .active .print{animation:appear .46s ease-out both;animation-delay:calc(.08s * var(--j))}@keyframes appear{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}}</style><style>
+#book section * ,#book section *::before,#book section *::after,#hint svg{animation:none!important}
+#book .shimmer,#book .sky,#book .soundline,#book .ripples,#book .leaves{display:none}
+#book .chapterText strong:empty,#book .chapterText p:empty{display:none}
+#book .copy p strong{display:inline-block;margin-top:.38em;color:var(--red);font-family:var(--serif)}
+#book .print[data-id="27"] span{font-size:min(2.6vw,1.6vh,12px);letter-spacing:0}
+#book .print[data-id="39"] span{font-size:min(3vw,1.8vh,12px)}
+#book .print[data-id="27"] svg{display:none}
+#book .active .frames{transform:translateX(0)}
+@keyframes softEntry{from{opacity:0;translate:0 7px}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:no-preference){
+#book #cover.active .hero{animation:softEntry 1.05s ease-out both!important}
+#book section.active .gallery,#book section.active .theatre{animation:softEntry .62s .10s ease-out both!important}
+#book section.active .frames{animation:feed 52s linear infinite!important}
+}
+</style></head>
 <body class="front">
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-8-8 8 8-8 8"/></symbol>
@@ -705,7 +720,7 @@ section:after{mix-blend-mode:normal}
 </div></section>
 </main>
 <footer>
-<div id="years">1926 — 2026</div><div id="school">北京大学心理与认知科学学院</div>
+<div id="years">1926-2026</div><div id="school">北京大学心理与认知科学学院</div>
 <button id="hint" onclick="go(1)"><svg viewBox="0 0 24 19"><path d="M2 17 12 9l10 8M2 10l10-8 10 8"/></svg><span>轻点或滑动翻页</span></button>
 <div class="counter" aria-live="polite"><b>01</b> / <small></small></div>
 <div id="nav"><button id="prev" aria-label="上一页"><svg><use href="#arrow"/></svg></button><button id="next" aria-label="下一页"><svg><use href="#arrow"/></svg></button></div>
@@ -722,7 +737,7 @@ function stageFor(act,ids){
  if(act===2)return '<div class="theatre"><div class="film"><div class="frames">'+ids.map(card).join('').repeat(4)+'</div></div></div>';
  return '<div class="theatre"><div class="postcards">'+[21,28,4].map(card).join('')+'</div><div class="flight"><svg viewBox="0 0 360 100" preserveAspectRatio="none"><path pathLength="1" d="M-8 78 C84 84 133 2 94 14 C49 34 77 129 238 36 Q298 0 346 30"/></svg>'+plane+'</div></div>';
 }
-const [chapters,entries,pictures,acts]=[["百年庆典", "从心启航", "心理党建", "青心团建", "强心健体", "志愿活动", "温心驿站", "暖心知业", "知心圆桌"], [[1, "百年有多长？", "建系百年，建院十载。<br>一堂课，一本书，一代又一代的你我。<br>这一年，你记得哪一幕？<br>一起翻开这本心院相册，看看百年的故事怎样写到了我们这一页。", [[1, "百年庆典合影"]]], [2, "百年心理因你添彩", "2026级新生在彩球上签下姓名点亮北大心理。<br>开学典礼上2026级新生迎来自己的第一章。", [[2, "迎新日"], [3, "开学典礼"]]], [9, "引路心程 · 解忧知心", "毕彦超老师与同学围坐畅谈，分享治学心得。<br>毛利华老师和同学们交流科研方向、课程困难和同辈焦虑。", [[41, "引路心程"], [42, "解忧知心"]]], [3, "党委书记讲党课", "学院党委书记讲授党课，并为第39期党的知识培训班作开班动员。<br>在李大钊烈士陵园，致敬革命先烈，追忆他为理想奔走的一生。", [[5, "党委书记讲党课"], [6, "李大钊烈士陵园"]]], [3, "党支部迎新大会", "党支部注入新鲜血液，第二班主任张洪峰老师讲授党课。<br>方方老师为2026级本科生同学们讲授党课。", [[7, "党支部迎新大会"], [10, "方方老师讲党课"]]], [3, "党建工作“样板支部”", "心理与认知科学学院博士生第二党支部荣获北京高校第二批党建工作“样板支部”。", [[8, "博士生第二党支部"], [9, "党建工作“样板支部”"]]], [4, "团校结业典礼与新一届开学典礼", "同学们在这里自我鞭策、锻炼本领。<br>积极进取，砥砺前行。", [[14, "团校课堂"], [15, "师生合影"]]], [4, "破冰活动 · 团校读书分享会", "山路上并肩，桌游里组队。<br>翻开书页，读见百般人生。", [[13, "团校读书分享会"], [11, "破冰活动"], [12, "桌游时光"]]], [5, "春季运动会和趣味运动会", "春风拂过跑道，师生同赴赛场。", [[16, "春季运动会"], [17, "趣味运动会"]]], [5, "新生杯", "篮球场上看配合，排球网前见默契。", [[18, "篮球"], [19, "排球"]]], [5, "秋季运动会", "一个人的全速冲刺，一群人的默契交接迎来了心院的高光。", [[20, "秋季运动会"]]], [7, "元宵喜乐会 · 春日歌会", "天上一轮圆月，身边一桌同窗。又一年元宵我们在心院一起。<br>春风吹来前奏，台下接过副歌。唱到熟悉的那一句，独唱也成了合唱。", [[29, "元宵喜乐会"], [30, "春日歌会"]]], [7, "心园中秋", "同学们一起玩纸牌游戏，做花灯，制作月饼。", [[31, "中秋活动现场"]]], [7, "一二·九", "恭喜HAPE联队在纪念“一二·九”运动91周年师生歌会中荣获优秀活动组织奖、甲组二等奖。", [[32, "合唱瞬间"], [33, "HAPE 联队"]]], [7, "冬至饺子节", "巧手捏出团圆意，笑语传递冬日情。心院师生欢聚一堂，在包饺子、品美食中感受传统文化的魅力与心院大家庭的温暖。", [[34, "师生一起包饺子"]]], [7, "元旦晚会", "心承百年，元启华章。心院师生欢聚一堂，以歌舞传情，以欢笑迎新，共忆百年芳华，共赴崭新岁月。", [[37, "元旦晚会合影"], [35, "舞台掠影"], [36, "新年祝福"]]], [6, "鸿雁传心", "上一期的笔友故事还在继续，下一期的第一封信即将寄出。一来一往，纸短情长。", [[21, "志愿者整理书信"]]], [6, "连心课堂", "为河北、云南的中学录制科普和趣味课程。山水有距，求知同心。", [[22, "心理学科普课"], [23, "古埃及趣味课"]]], [6, "心理文化节", "趣味实验和互动游戏，普及心理知识，缓解压力。", [[24, "互动体验"], [25, "文化节合影"]]], [6, "心理文化节走进校园", "恰逢一零一中学心理健康节，心理与认知科学学院的志愿者们走进一零一中学，面向中学生开展“心理文化节”活动。前往北京理工大学附属中学分校，走进心里，走进心理。心院赴河北雄安实践团走进河北安新中学，帮助同学们认识自我，调节情绪，促进身心健康成长。", [[26, "一零一中学"], [27, "北理工附中分校"], [28, "河北安新中学"]]], [9, "具身智能心理与AI", "朱毅鑫老师与同学们讨论心理学与人工智能的联系。", [[43, "知心圆桌"]]], [8, "就业洽谈会", "为同学们搭建与用人单位面对面交流的平台，帮助大家了解行业动态、探索职业方向，拓展就业与实习机会。<br>简历辅导与模拟面试讲座，围绕着简历修改和模拟面试，帮助同学们熟悉流程。", [[38, "就业洽谈会"], [39, "简历辅导与模拟面试讲座"]]], [8, "心云职谈", "四场专场邀请各行业嘉宾分享求职经验。", [[40, "企业专场"]]], [2, "毕业典礼", "开学典礼初见时，忙着记住彼此的名字。毕业时，想把每张笑脸都记牢。2026届的你们，前程似锦！", [[4, "毕业典礼"]]]], ["media3.jpg", "media4.jpg", "media5.jpg", "media6.jpg", "media7.jpg", "media8.jpg", "media9.jpg", "media10.jpg", "media11.jpg", "media12.jpg", "media13.jpg", "media14.jpg", "media15.jpg", "media16.jpg", "media17.jpg", "media18.jpg", "media19.jpg", "media20.jpg", "media21.jpg", "media22.jpg", "media23.jpg", "media24.jpg", "media25.jpg", "media26.jpg", "media27.jpg", "media28.jpg", "media29.jpg", "media30.jpg", "media31.jpg", "media32.jpg", "media33.jpg", "media34.jpg", "media35.jpg", "media36.jpg", "media37.jpg", "media38.jpg", "media39.jpg", "media40.jpg", "media41.jpg", "media42.jpg", "media43.jpg", "media44.jpg", "media45.jpg"], [["见心", "百年有多长？", "", [2, 41, 6, 8, 15, 3]], ["见人", "这一年，你记得哪一幕？", "", [13, 20, 29, 30, 34, 37]], ["见时代", "1926-2026 北大心理百年", "", [21, 25, 28, 43, 38, 4]]]];
+const [chapters,entries,pictures,acts]=[["百年庆典", "从心启航", "心理党建", "青心团建", "强心健体", "志愿活动", "温心驿站", "暖心知业", "知心圆桌"], [[1, "百年有多长？", "建系百年，建院十载。<br>一堂课，一本书，一代又一代的你我。<br>这一年，你记得哪一幕？<br>一起翻开这本心院相册，看看百年的故事怎样写到了我们这一页。", [[1, "百年庆典"]]], [2, "百年心理因你添彩", "2026级新生在彩球上签下姓名点亮北大心理<br>开学典礼上2026级新生迎来自己的第一章", [[2, "2026级新生"], [3, "开学典礼"]]], [9, "引路心程", "毕彦超老师与同学围坐畅谈，分享治学心得<br><strong>解忧知心</strong><br>毛利华老师和同学们交流科研方向，课程困难和同辈焦虑", [[41, "引路心程"], [42, "解忧知心"]]], [3, "党委书记讲党课", "学院党委书记讲授党课，并为第39期党的知识培训班作开班动员<br><strong>李大钊烈士墓园</strong><br>在李大钊烈士陵园，致敬革命先烈，追忆他为理想奔走的一生", [[5, "党委书记讲党课"], [6, "李大钊烈士墓园"]]], [3, "党支部迎新大会", "党支部注入新鲜血液，第二班主任张洪峰老师讲授党课<br>方方老师为2026级本科生同学们讲授党课", [[7, "党支部迎新大会"], [10, "方方老师"]]], [3, "博士生第二党支部", "心理与认知科学学院博士生第二党支部<br>荣获北京高校第二批党建工作“样板支部”", [[8, "博士生第二党支部"], [9, "“样板支部”"]]], [4, "团校结业典礼与新一届开学典礼", "同学们在这里自我鞭策、锻炼本领<br>积极进取，砥砺前行", [[14, "团校结业典礼"], [15, "新一届开学典礼"]]], [4, "破冰活动", "山路上并肩，桌游里组队<br><strong>团校读书分享会</strong><br>翻开书页，读见百般人生。", [[13, "团校读书分享会"], [11, "破冰活动"], [12, "破冰活动"]]], [5, "春季运动会和趣味运动会", "春风拂过跑道，师生同赴赛场", [[16, "春季运动会"], [17, "趣味运动会"]]], [5, "新生杯", "篮球场上看配合，排球网前见默契。", [[18, "篮球"], [19, "排球"]]], [5, "秋季运动会", "一个人的全速冲刺，一群人的默契交接迎来了心院的高光", [[20, "秋季运动会"]]], [7, "元宵喜乐会", "天上一轮圆月，身边一桌同窗。又一年元宵我们在心院一起<br><strong>春日歌会</strong><br>春风吹来前奏，台下接过副歌。唱到熟悉的那一句，独唱也成了合唱", [[29, "元宵喜乐会"], [30, "春日歌会"]]], [7, "心园中秋", "同学们一起玩纸牌游戏，做花灯，制作月饼", [[31, "心园中秋"]]], [7, "一二·九", "恭喜HAPE联队在纪念“一二·九”运动91周年师生歌会中荣获优秀活动组织奖，甲组二等奖", [[32, "一二·九"], [33, "HAPE联队"]]], [7, "冬至饺子节", "巧手捏出团圆意，笑语传递冬日情。心院师生欢聚一堂，在包饺子、品美食中感受传统文化的魅力与心院大家庭的温暖。", [[34, "冬至饺子节"]]], [7, "元旦晚会", "心承百年，元启华章。心院师生欢聚一堂，以歌舞传情，以欢笑迎新，共忆百年芳华，共赴崭新岁月。", [[37, "元旦晚会"], [35, "元旦晚会"], [36, "元旦晚会"]]], [6, "鸿雁传心", "上一期的笔友故事还在继续，下一期的第一封信即将寄出。一来一往，纸短情长", [[21, "鸿雁传心"]]], [6, "连心课堂", "为河北、云南的中学录制科普和趣味课程。山水有距，求知同心", [[22, "连心课堂"], [23, "连心课堂"]]], [6, "心理文化节", "趣味实验和互动游戏，普及心理知识，缓解压力", [[24, "心理文化节"], [25, "心理文化节"]]], [6, "心理文化节走进校园", "恰逢一零一中学心理健康节，心理与认知科学学院的志愿者们走进一零一中学，面向中学生开展“心理文化节”活动<br>前往北京理工大学附属中学分校，走进心里，走进心理<br>心院赴河北雄安实践团走进河北安新中学<br>帮助同学们认识自我，调节情绪，促进身心健康成长", [[26, "一零一中学"], [27, "北京理工大学附属中学分校"], [28, "河北安新中学"]]], [9, "具身智能心理与AI", "朱毅鑫老师与同学们讨论心理学与人工智能的联系", [[43, "具身智能心理与AI"]]], [8, "就业洽谈会", "为同学们搭建与用人单位面对面交流的平台，帮助大家了解行业动态、探索职业方向，拓展就业与实习机会<br><strong>简历辅导与模拟面试讲座</strong><br>围绕着简历修改和模拟面试，帮助同学们熟悉流程", [[38, "就业洽谈会"], [39, "简历辅导与模拟面试讲座"]]], [8, "心云职谈", "四场专场邀请各行业嘉宾分享求职经验", [[40, "心云职谈"]]], [2, "毕业典礼", "开学典礼初见时，忙着记住彼此的名字。毕业时，想把每张笑脸都记牢。2026届的你们，前程似锦！", [[4, "毕业典礼"]]]], ["media3.jpg", "media4.jpg", "media5.jpg", "media6.jpg", "media7.jpg", "media8.jpg", "media9.jpg", "media10.jpg", "media11.jpg", "media12.jpg", "media13.jpg", "media14.jpg", "media15.jpg", "media16.jpg", "media17.jpg", "media18.jpg", "media19.jpg", "media20.jpg", "media21.jpg", "media22.jpg", "media23.jpg", "media24.jpg", "media25.jpg", "media26.jpg", "media27.jpg", "media28.jpg", "media29.jpg", "media30.jpg", "media31.jpg", "media32.jpg", "media33.jpg", "media34.jpg", "media35.jpg", "media36.jpg", "media37.jpg", "media38.jpg", "media39.jpg", "media40.jpg", "media41.jpg", "media42.jpg", "media43.jpg", "media44.jpg", "media45.jpg"], [["见心", "", "", [2, 41, 6, 8, 15, 3]], ["见人", "", "", [13, 20, 29, 30, 34, 37]], ["见时代", "", "", [21, 25, 28, 43, 38, 4]]]];
 const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s)),pad=n=>('0'+n).slice(-2);
 let at=0,locked=false,overlay='',photo=0,prior;
 const photos=[].concat(...entries.map(p=>p[3])),reduced=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -750,7 +765,7 @@ pages.forEach(s=>{let p=s.querySelector('.copy p');if(p&&p.textContent.length>70
 $('.counter small').textContent=pad(last+1);
 function preload(n){if(pages[n])pages[n].querySelectorAll('[data-id]').forEach(b=>{if(!b.firstChild.hasAttribute('src'))b.firstChild.src=pictures[+b.dataset.id-1]})}
 preload(1);preload(2);
-$('#list').innerHTML=[['卷首','心院年报'],['序章','百年有多长？'],['见心','百年有多长？'],['见人','这一年，你记得哪一幕？'],['见时代','北大心理百年'],['寄语','燕园灯暖，心院岁新'],['尾声','你好，2027！']].map(([key,label],i)=>'<button onclick="go('+starts[i]+')"><em>'+key+'</em><span>'+label+'</span><small>'+pad(starts[i]+1)+'</small></button>').join('');
+$('#list').innerHTML=[['卷首','心院年报'],['序章','百年有多长？'],['第一章','见心'],['第二章','见人'],['第三章','见时代'],['寄语','燕园灯暖，心院岁新'],['尾声','你好，2027！']].map(([key,label],i)=>'<button onclick="go('+starts[i]+')"><em>'+key+'</em><span>'+label+'</span><small>'+pad(starts[i]+1)+'</small></button>').join('');
 function update(n){
  at=n;document.body.classList.toggle('front',!n);$('.counter b').textContent=pad(n+1);$('#next').disabled=n===last;$('#progress').style.width=n/last*100+'%';
  preload(n-1);preload(n+1)
@@ -810,20 +825,20 @@ function settle(commit=true,ms=880){
 }
 function mobile(){return navigator.maxTouchPoints>0||innerWidth<=640||/MicroMessenger|Android|iPhone|iPad/i.test(navigator.userAgent)}
 function go(n,vertical=false){
- if(mobile()){
+ if(mobile()||reduced()){
   if(locked)return;
   hide();if(!pages[n]||n===at)return;
-  const old=pages[at],dest=pages[n],d=n>at?'8%':'-8%';
+  const old=pages[at],dest=pages[n],d=n>at?'4%':'-4%';
   preload(n);dest.classList.add('active');
   function done(){old.classList.remove('active');dest.classList.remove('enter');locked=false;update(n)}
   if(reduced())return done();
   locked=true;
   dest.style.setProperty('--mx',vertical?'0px':d);dest.style.setProperty('--my',vertical?d:'0px');
-  dest.classList.add('enter');setTimeout(done,290);return
+  dest.classList.add('enter');setTimeout(done,410);return
  }
- if(locked)return;hide();if(begin(n,vertical))settle(true,pages[n].classList.contains('chapter')?1020:875)
+ if(locked)return;hide();if(begin(n,vertical))settle(true,pages[n].classList.contains('chapter')?1080:990)
 }
-const motifs={2:'lake',4:'lake',6:'screen',9:'cinema',11:'race',12:'race',13:'race',14:'lake',16:'screen',18:'cinema',19:'air',20:'letter',22:'lake',24:'screen',26:'air',28:'letter',29:'lake'};
+const motifs={};
 function stageChange(n,old,dest,kind){
  const layer=node('wipe',book);layer.classList.add(kind);
  if(kind==='air')layer.innerHTML='<div class="flyer">'+plane+'</div>';
@@ -948,7 +963,7 @@ addEventListener('pointerup',e=>{
  skip=performance.now()+240;
  let diff=(q.v?q.y-e.clientY:q.x-e.clientX)*q.d,speed=diff/Math.max(1,performance.now()-q.t);
  let ok=diff>Math.min(130,(q.v?innerHeight:innerWidth)*.2)||(diff>30&&speed>.35);
- if(q.action)settle(ok,ok?740:490);else if(ok)step(q.d)
+ if(q.action)settle(ok,ok?840:540);else if(ok)step(q.d)
 });
 addEventListener('click',e=>{if(locked||performance.now()<skip){e.preventDefault();e.stopPropagation()}},true);
 addEventListener('wheel',e=>{
