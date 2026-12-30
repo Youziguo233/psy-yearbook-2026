@@ -558,6 +558,15 @@ html:not(.live) .print{pointer-events:none}
 
 @media(orientation:portrait) and (min-aspect-ratio:3/5){.flight{top:-5%;height:23%}}
 
+
+#music{margin-left:auto;margin-right:clamp(4px,1.2vw,20px);width:44px;height:44px;flex:none;position:relative}
+#music svg{width:27px;height:27px;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
+#music .rest{stroke:var(--paper);stroke-width:4}
+#music[aria-pressed=true] .off{display:none}
+#music[aria-pressed=true] svg{animation:spinning 9s linear infinite}
+@keyframes spinning{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#music[aria-pressed=true] svg{animation:none}}
+@media(max-width:350px),(max-height:490px){#music{width:36px;height:36px}#music svg{width:23px;height:23px}}
 </style></head>
 <body class="front">
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
@@ -569,8 +578,10 @@ html:not(.live) .print{pointer-events:none}
 <button class="brand" aria-label="返回封面" data-to="1">
 <svg viewBox="0 0 48 48" stroke-linejoin="round"><circle cx="24" cy="24" r="22"/><path d="M5 34q9-7 19 0 10-7 19 0M8 37q8-5 16 0 8-5 16 0M24 6v5m-6 3q4 0 6-4 2 4 6 4l-3 1 1 16h-8l1-16zM17.5 18h13M17 21h14m-14.5 3h15M16 27h16M14 30h20M22 15h4"/></svg>
 <span>北大心理人<small>PKU PSYCHOLOGY</small></span></button>
+<button id="music" aria-pressed="false" aria-label="播放背景音乐" title="播放背景音乐"><svg aria-hidden="true" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14"/><path d="M14 20V11l8-2v9M14 14l8-2"/><g fill="currentColor"><ellipse cx="11.8" cy="20.6" rx="2.3" ry="1.7"/><ellipse cx="19.8" cy="18.6" rx="2.3" ry="1.7"/></g><g class="off"><path class="rest" d="M6 6l20 20"/><path d="M6 6l20 20"/></g></svg></button>
 <button id="menu" aria-label="打开目录">目录<svg viewBox="0 0 26 18"><path d="M0 3h26M7 10h19M0 10h3M0 17h26"/></svg></button>
 </header>
+<audio id="score" preload="none" loop playsinline src="music.mp3"></audio>
 <main id="book" aria-label="心院年报">
 <section id="cover" class="active">
 <div class="art"></div>
@@ -830,7 +841,7 @@ if(window.PointerEvent){
 addEventListener('blur',cancel);
 addEventListener('resize',()=>{cancel();if(turn)finish(!!turn.commit)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){cancel();if(turn)finish(!!turn.commit)}});
-addEventListener('click',e=>{if(turn||e.detail&&performance.now()<skip){e.preventDefault();e.stopPropagation()}},true);
+addEventListener('click',e=>{if(!e.target.closest('#music')&&(turn||e.detail&&performance.now()<skip)){e.preventDefault();e.stopPropagation()}},true);
 let wheelTime=0,amount=0,wheeled=false;
 addEventListener('wheel',e=>{
  if(overlay||e.ctrlKey)return;
@@ -839,6 +850,40 @@ addEventListener('wheel',e=>{
  if(Math.abs(amount)>32&&!turn&&!wheeled){step(Math.sign(amount));wheeled=true}
 },{passive:true});
 document.documentElement.classList.add('live');
+(()=>{
+ const music=$('#music'),score=$('#score');
+ let first=true,resume=false;
+ try{first=localStorage.getItem('psy2026-muted')!=='1'}catch{}
+ score.volume=.55;
+ function display(){
+  const playing=!score.paused&&!score.error;
+  music.setAttribute('aria-pressed',String(playing));
+  music.title=score.error?'重试播放背景音乐':playing?'暂停背景音乐':'播放背景音乐';
+  music.setAttribute('aria-label',music.title);
+ }
+ function play(){
+  if(score.error)score.load();
+  const result=score.play();
+  if(result)result.catch(display);
+ }
+ for(const name of ['play','playing','pause','error'])score.addEventListener(name,display);
+ music.onclick=()=>{
+  first=false;
+  const muted=!score.paused;
+  try{localStorage.setItem('psy2026-muted',muted?'1':'0')}catch{}
+  if(muted)score.pause();else play();
+ };
+ function enter(e){
+  if(!first||e.target.closest?.('#music')||document.hidden)return;
+  if(e.type==='keydown'&&!['Enter',' ','ArrowRight','ArrowDown','PageDown'].includes(e.key))return;
+  first=false;play();
+ }
+ for(const name of ['touchend','pointerup','click','keydown'])document.addEventListener(name,enter,{capture:true,passive:true});
+ document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){resume=!score.paused;score.pause()}
+  else if(resume){resume=false;play()}
+ });
+})();
 
 </script></body>
 </html>
